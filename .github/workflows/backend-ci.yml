@@ -6,13 +6,17 @@ on:
     branches:
       - main
   workflow_dispatch:
-    
+
 jobs:
   test:
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13', '3.14', '3.15']
     defaults:
       run:
         working-directory: backend
-    name: Backend Tests
+    name: Backend Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -21,7 +25,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.15'
+          python-version: ${{ matrix.python-version }}
 
       - name: Check Python Version
         run: python --version
