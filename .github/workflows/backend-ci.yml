@@ -10,17 +10,24 @@ jobs:
     name: Backend Tests
     runs-on: ubuntu-latest
     steps:
-      - name: Check Python Version
-        run: python --version
-      - name: Check System Information
-        run: uname -a
-      - name: Check Working Directory
-        run: pwd
-      - name: List Files Before Checkout
-        run: ls -al
 
       - name: Checkout Repository
         uses: actions/checkout@v7
 
-      - name: List Files After Checkout
-        run: ls -al
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+
+      - name: Check Python Version
+        run: python --version
+
+      - name: Check Pip Version
+        run: python -m pip --version
+
+      - name: Install Dependencies
+        working-directory: backend
+        run: python -m pip install ".[dev]"
+      
+      - name: List Installed Packages
+        run: python -m pip list
