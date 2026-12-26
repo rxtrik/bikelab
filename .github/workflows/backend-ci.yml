@@ -1,0 +1,16 @@
+name: Backend CI
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+jobs:
+  test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Python Version
+        run: python --version
+      - name: Check System Information
+        run: uname -a
