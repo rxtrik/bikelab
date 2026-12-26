@@ -118,7 +118,7 @@ def calculate_cadence(speed: float, development: float) -> float:
     Raises:
         ValueError: If speed is non-positive or development is not positive.
     """
-    if speed <= 0 or development <= 0:
+    if speed < 0 or development <= 0:
         raise ValueError("Speed must be positive and development must be greater than zero.")
 
     return METERS_PER_KILOMETER * speed / (development * MINUTES_PER_HOUR)
