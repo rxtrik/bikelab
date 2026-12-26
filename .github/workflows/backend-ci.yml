@@ -48,4 +48,14 @@ jobs:
         run: python -m ruff format --check .
 
       - name: Run Tests with Coverage
-        run: python -m pytest -v --cov=app.services.drivetrain --cov-branch --cov-report=term-missing --cov-fail-under=100
+        id: tests
+        run: python -m pytest -v --cov=app.services.drivetrain --cov-branch --cov-report=term-missing --cov-fail-under=100 --cov-report=html
+
+      - name: Upload Coverage Report
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped'}}
+        uses: actions/upload-artifact@v7
+        with:
+                name: coverage-python-${{ matrix.python-version }}
+                path: backend/htmlcov/
+                retention-days: 7
+                if-no-files-found: error
