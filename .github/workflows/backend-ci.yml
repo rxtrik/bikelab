@@ -2,10 +2,23 @@ name: Backend CI
 
 on:
   push:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
   pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
     branches:
       - main
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -55,7 +68,7 @@ jobs:
         if: ${{ !cancelled() && steps.tests.outcome != 'skipped'}}
         uses: actions/upload-artifact@v7
         with:
-                name: coverage-python-${{ matrix.python-version }}
-                path: backend/htmlcov/
-                retention-days: 7
-                if-no-files-found: error
+          name: coverage-python-${{ matrix.python-version }}
+          path: backend/htmlcov/
+          retention-days: 7
+          if-no-files-found: error
