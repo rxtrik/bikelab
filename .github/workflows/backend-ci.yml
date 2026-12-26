@@ -1,16 +1,20 @@
 name: Backend CI
+
 on:
   push:
   pull_request:
     branches:
       - main
   workflow_dispatch:
+    
 jobs:
   test:
+    defaults:
+      run:
+        working-directory: backend
     name: Backend Tests
     runs-on: ubuntu-latest
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v7
 
@@ -26,8 +30,16 @@ jobs:
         run: python -m pip --version
 
       - name: Install Dependencies
-        working-directory: backend
         run: python -m pip install ".[dev]"
       
       - name: List Installed Packages
         run: python -m pip list
+
+      - name: Ruff Lint Check
+        run: python -m ruff check .
+
+      - name: Ruff Format Check
+        run: python -m ruff format --check .
+
+      - name: Run Tests with Coverage
+        run: python -m pytest -v --cov=app.services.drivetrain --cov-branch --cov-report=term-missing --cov-fail-under=100
