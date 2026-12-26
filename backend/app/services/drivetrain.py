@@ -116,7 +116,7 @@ def calculate_cadence(speed: float, development: float) -> float:
         The cadence in revolutions per minute (RPM).
 
     Raises:
-        ValueError: If speed is non-positive or development is not positive.
+        ValueError: If speed is negative or development is not positive.
     """
     if speed < 0 or development <= 0:
         raise ValueError("Speed must be positive and development must be greater than zero.")
