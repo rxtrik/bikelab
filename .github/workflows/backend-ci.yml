@@ -14,3 +14,7 @@ jobs:
         run: python --version
       - name: Check System Information
         run: uname -a
+      - name: Check Working Directory
+        run: pwd
+      - name: List Repository Files
+        run: ls -al
