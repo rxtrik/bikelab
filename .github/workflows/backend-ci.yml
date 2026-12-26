@@ -16,5 +16,11 @@ jobs:
         run: uname -a
       - name: Check Working Directory
         run: pwd
-      - name: List Repository Files
+      - name: List Files Before Checkout
+        run: ls -al
+
+      - name: Checkout Repository
+        uses: actions/checkout@v7'
+
+      - name: List Files After Checkout
         run: ls -al
